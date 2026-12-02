@@ -1,0 +1,123 @@
+digraph G {
+  rankdir=TB; compound=true; fontname="Helvetica"; node [fontname="Helvetica",fontsize=10]; edge [fontname="Helvetica",fontsize=9];
+  label="New SVFG: members grouped by ICFG node (ex.c)"; labelloc=t;
+  subgraph cluster_f_global { label="global"; style=rounded; color=grey50;
+    subgraph cluster_g0 { label="ICFG 0: Global"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m0 [shape=box,style="filled,rounded",fillcolor="white",label="m0 NullPtr\n"];
+      m1 [shape=box,style="filled,rounded",fillcolor="white",label="m1 Addr\nvar 5"];
+      m2 [shape=box,style="filled,rounded",fillcolor="white",label="m2 Addr\nvar 25"];
+      m3 [shape=box,style="filled,rounded",fillcolor="white",label="m3 Addr\nvar 4"];
+      m4 [shape=box,style="filled,rounded",fillcolor="white",label="m4 Addr\nvar 7"];
+      m5 [shape=box,style="filled,rounded",fillcolor="white",label="m5 Addr\nvar 14"];
+      m6 [shape=box,style="filled,rounded",fillcolor="white",label="m6 Addr\nvar 20"];
+      m7 [shape=box,style="filled,rounded",fillcolor="white",label="m7 Copy\nvar 0"];
+      m8 [shape=box,style="filled,rounded",fillcolor="white",label="m8 Store\nvar 5"];
+    }
+  }
+  subgraph cluster_f_set { label="set"; style=rounded; color=grey50;
+    subgraph cluster_g1 { label="ICFG 1: FunEntry"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m9 [shape=box,style="filled,rounded",fillcolor="white",label="m9 FormalParm\nvar 10"];
+      m10 [shape=box,style="filled,rounded",fillcolor="white",label="m10 FormalParm\nvar 11"];
+      m11 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m11 FormalIN\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g2 { label="ICFG 2: FunExit"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m12 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m12 FormalOUT\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g7 { label="ICFG 7: store %q, %p"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m26 [shape=box,style="filled,rounded",fillcolor="white",label="m26 Store\nvar 12"];
+    }
+  }
+  subgraph cluster_f_get { label="get"; style=rounded; color=grey50;
+    subgraph cluster_g3 { label="ICFG 3: FunEntry"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m13 [shape=box,style="filled,rounded",fillcolor="white",label="m13 FormalParm\nvar 17"];
+      m14 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m14 FormalIN\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g4 { label="ICFG 4: FunExit: ret %0"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m15 [shape=box,style="filled,rounded",fillcolor="white",label="m15 FormalRet\nvar 16"];
+      m16 [shape=box,style="filled,rounded",fillcolor="white",label="m16 PHI\nvar 16"];
+      m17 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m17 FormalOUT\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g9 { label="ICFG 9: %0 = load %p"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m27 [shape=box,style="filled,rounded",fillcolor="white",label="m27 Load\nvar 18"];
+    }
+  }
+  subgraph cluster_f_main { label="main"; style=rounded; color=grey50;
+    subgraph cluster_g5 { label="ICFG 5: FunEntry"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m18 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m18 FormalIN\nMR 2 pts{6}"];
+      m19 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m19 FormalIN\nMR 4 pts{24}"];
+      m20 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m20 FormalIN\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g6 { label="ICFG 6: FunExit: ret 0"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m21 [shape=box,style="filled,rounded",fillcolor="white",label="m21 FormalRet\nvar 22"];
+      m22 [shape=box,style="filled,rounded",fillcolor="white",label="m22 PHI\nvar 22"];
+      m23 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m23 FormalOUT\nMR 2 pts{6}"];
+      m24 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m24 FormalOUT\nMR 4 pts{24}"];
+      m25 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m25 FormalOUT\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g11 { label="ICFG 11: %a = alloca"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m28 [shape=box,style="filled,rounded",fillcolor="white",label="m28 Addr\nvar 23"];
+    }
+    subgraph cluster_g12 { label="ICFG 12: %y = alloca"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m29 [shape=box,style="filled,rounded",fillcolor="white",label="m29 Addr\nvar 26"];
+    }
+    subgraph cluster_g13 { label="ICFG 13: call set(%y, %a)"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m30 [shape=box,style="filled,rounded",fillcolor="white",label="m30 ActualParm\nvar 23"];
+      m31 [shape=box,style="filled,rounded",fillcolor="white",label="m31 ActualParm\nvar 26"];
+      m32 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m32 ActualIN\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g14 { label="ICFG 14: ret of set"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m33 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m33 ActualOUT\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g15 { label="ICFG 15: %call = call get(%y)"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m34 [shape=box,style="filled,rounded",fillcolor="white",label="m34 ActualParm\nvar 26"];
+      m35 [shape=box,style="filled,rounded",fillcolor="#fff6d5",label="m35 ActualIN\nMR 6 pts{27}"];
+    }
+    subgraph cluster_g16 { label="ICFG 16: ret of get"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m36 [shape=box,style="filled,rounded",fillcolor="white",label="m36 ActualRet\nvar 29"];
+    }
+    subgraph cluster_g17 { label="ICFG 17: store 1, %call"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m37 [shape=box,style="filled,rounded",fillcolor="white",label="m37 Store\nvar 30"];
+    }
+    subgraph cluster_g18 { label="ICFG 18: %0 = load %call"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m38 [shape=box,style="filled,rounded",fillcolor="white",label="m38 Load\nvar 31"];
+    }
+    subgraph cluster_g19 { label="ICFG 19: store %0, @g"; style="filled,rounded"; fillcolor="#eef3fb"; color="#7a9cc6";
+      m39 [shape=box,style="filled,rounded",fillcolor="white",label="m39 Store\nvar 32"];
+    }
+  }
+  m0 -> m7 [label="IntraDir"];
+  m3 -> m8 [label="IntraDir"];
+  m3 -> m39 [label="IntraDir"];
+  m8 -> m18 [style=dashed,label="IntraInd {6}"];
+  m9 -> m26 [label="IntraDir"];
+  m10 -> m26 [label="IntraDir"];
+  m11 -> m26 [style=dashed,label="IntraInd {27}"];
+  m12 -> m33 [color="#2b7a2b",penwidth=2,style=dashed,label="RetInd cs1 {27}\n(rule, 0 B)",fontcolor="#2b7a2b"];
+  m13 -> m27 [label="IntraDir"];
+  m14 -> m17 [style=dashed,label="IntraInd {27}"];
+  m14 -> m27 [style=dashed,label="IntraInd {27}"];
+  m15 -> m36 [label="RetDir cs2"];
+  m16 -> m15 [label="IntraDir"];
+  m18 -> m39 [style=dashed,label="IntraInd {6}"];
+  m19 -> m37 [style=dashed,label="IntraInd {24}"];
+  m20 -> m32 [style=dashed,label="IntraInd {27}"];
+  m22 -> m21 [label="IntraDir"];
+  m26 -> m12 [style=dashed,label="IntraInd {27}"];
+  m27 -> m16 [label="IntraDir"];
+  m28 -> m30 [label="IntraDir"];
+  m29 -> m31 [label="IntraDir"];
+  m29 -> m34 [label="IntraDir"];
+  m30 -> m10 [label="CallDir cs1"];
+  m31 -> m9 [label="CallDir cs1"];
+  m32 -> m11 [color="#2b7a2b",penwidth=2,style=dashed,label="CallInd cs1 {27}\n(rule, 0 B)",fontcolor="#2b7a2b"];
+  m33 -> m25 [style=dashed,label="IntraInd {27}"];
+  m33 -> m35 [style=dashed,label="IntraInd {27}"];
+  m34 -> m13 [label="CallDir cs2"];
+  m35 -> m14 [color="#2b7a2b",penwidth=2,style=dashed,label="CallInd cs2 {27}\n(rule, 0 B)",fontcolor="#2b7a2b"];
+  m36 -> m37 [label="IntraDir"];
+  m36 -> m38 [label="IntraDir"];
+  m37 -> m24 [style=dashed,label="IntraInd {24}"];
+  m37 -> m38 [style=dashed,label="IntraInd {24}"];
+  m38 -> m39 [label="IntraDir"];
+  m39 -> m23 [style=dashed,label="IntraInd {6}"];
+}
